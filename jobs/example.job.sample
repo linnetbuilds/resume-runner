@@ -1,0 +1,2 @@
+WORKDIR=/full/path/to/resume-runner/example
+CMD=python3 train.py
