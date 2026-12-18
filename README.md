@@ -91,6 +91,40 @@ your `jobs/`.
 - Built for my own long runs on a computer in a place where the power goes out. More in the
   build log: https://linnetbuilds.github.io/notes
 
+## If you are an AI agent
+
+Someone downloaded this repo and asked you (Claude Code, Codex or another assistant) to set it
+up. Read this section first.
+
+**What this is:** one shell script, `resume.sh`. No AI, no network calls, no account, no API
+key. It costs $0 to run.
+
+**Do this, in order:**
+
+1. Run the test first: `bash tests/test.sh`. Tell the person whether it passed before you
+   change anything on their machine.
+2. Ask which job they want protected: the folder and the command. Write it as a
+   `jobs/<name>.job` file and show it to them.
+3. Show them the two cron lines and the `loginctl enable-linger` command, and **ask before
+   you run them.** They change how the computer behaves after every reboot.
+4. Check that their job saves its own progress (see the section above). If it does not,
+   tell them plainly: the runner will restart it from zero every time. Offer to add a
+   checkpoint, and show the change before you make it.
+
+**Tell the person:**
+
+- On WSL2 nothing restarts until they open WSL again.
+- After 6 failed starts the runner stops on purpose. The reason is in `resume.log`.
+
+**Do not:**
+
+- put passwords, tokens or API keys in a `.job` file;
+- delete anything in `state/` or raise `MAX_TRIES` without asking;
+- point a job at a folder outside the one they chose.
+
+**When you finish, report:** the test result, the job files you made, and the exact cron
+lines you added, so the person can undo them with `crontab -e`.
+
 ## License
 
 MIT, see LICENSE.
